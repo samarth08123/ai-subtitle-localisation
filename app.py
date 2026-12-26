@@ -27,10 +27,13 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
+/* CHRISTMAS RED HEADINGS */
 h1, h2, h3 {
-    color: #ffffff !important;
+    color: #E63946 !important;
+    font-weight: 750 !important;
 }
 
+/* GENERAL TEXT */
 .stApp p,
 .stApp label,
 .stApp [data-testid="stWidgetLabel"],
@@ -38,11 +41,13 @@ h1, h2, h3 {
     color: #e5f1fc;
 }
 
+/* ALERT BOXES */
 [data-testid="stAlert"] {
     background: #1b3853;
     border-radius: 12px;
 }
 
+/* VIDEO UPLOAD */
 [data-testid="stFileUploader"] {
     background: #1b3853;
     border: 1px dashed #83bce2;
@@ -50,6 +55,7 @@ h1, h2, h3 {
     padding: 14px;
 }
 
+/* BUTTONS */
 .stButton > button,
 .stDownloadButton > button {
     background: linear-gradient(90deg, #3284b7, #72bde9);
@@ -67,17 +73,20 @@ h1, h2, h3 {
     border: none;
 }
 
+/* RESULT BOXES */
 [data-testid="stExpander"] {
     background: #1b3853;
     border: 1px solid #456985;
     border-radius: 12px;
 }
 
+/* DROPDOWN */
 [data-baseweb="select"] > div {
     background: #1b3853;
     border-color: #547a98;
 }
 
+/* FALLING SNOW */
 .snowfall {
     position: fixed;
     top: 0;
@@ -273,7 +282,6 @@ Segments:
                 }]
             )
 
-            # Read text blocks only; ignore thinking blocks
             text_blocks = [
                 block.text
                 for block in response.content
@@ -393,4 +401,3 @@ Segments:
         st.info(
             "Check the API connection, video and available credits."
         )
-
