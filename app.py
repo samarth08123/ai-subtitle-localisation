@@ -12,8 +12,12 @@ st.write("Generate timed subtitles and translate them into Hindi and Marathi.")
 
 st.info("Upload a short video (MP4) to generate subtitles. Transcription may contain errors, so review the result.")
 
-groq_key = st.text_input("Groq API Key", type="password")
-claude_key = st.text_input("Claude API Key", type="password")
+try:
+    groq_key = st.secrets["GROQ_API_KEY"]
+    claude_key = st.secrets["ANTHROPIC_API_KEY"]
+except Exception:
+    st.error("API keys are missing. Please contact the app owner.")
+    st.stop()
 
 video = st.file_uploader("Upload your video", type=["mp4", "mpeg", "mpga", "webm"])
 
