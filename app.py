@@ -13,14 +13,14 @@ st.set_page_config(
 
 st.title("🎬 AI Subtitle & Localisation Studio")
 st.write("Generate timed subtitles and translate them into Hindi and Marathi.")
-st.info("Upload a short video. Transcription and translations should be reviewed.")
+st.info("Upload a short video. Please review the transcript and translations.")
 
-# Load API keys securely from Streamlit Secrets
+# Secure API keys
 try:
     groq_key = st.secrets["GROQ_API_KEY"]
     claude_key = st.secrets["ANTHROPIC_API_KEY"]
 except Exception:
-    st.error("API keys are missing. Please check app Secrets.")
+    st.error("API keys are missing. Check Streamlit Secrets.")
     st.stop()
 
 video = st.file_uploader(
@@ -46,7 +46,6 @@ def make_srt(rows, language):
             minutes = int((seconds % 3600) // 60)
             secs = int(seconds % 60)
             millis = int((seconds - int(seconds)) * 1000)
-
             return f"{hours:02}:{minutes:02}:{secs:02},{millis:03}"
 
         output.append(
@@ -63,7 +62,7 @@ if st.button("Generate subtitles", type="primary"):
         st.stop()
 
     try:
-        # STEP 1: Convert video speech into timed text
+        # STEP 1: Audio transcription
         with st.spinner("Step 1/3: Listening to the video..."):
 
             groq = Groq(api_key=groq_key)
@@ -110,7 +109,7 @@ if st.button("Generate subtitles", type="primary"):
                 st.error("No speech segments were detected.")
                 st.stop()
 
-        # STEP 2: Translate using Stride's Claude gateway
+        # STEP 2: Hindi and Marathi translation
         with st.spinner("Step 2/3: Translating into Hindi and Marathi..."):
 
             claude = Anthropic(
@@ -157,7 +156,18 @@ Segments:
                 }]
             )
 
-            answer = response.content[0].text
+            # Read text blocks only; ignore thinking blocks
+            text_blocks = [
+                block.text
+                for block in response.content
+                if block.type == "text"
+            ]
+
+            if not text_blocks:
+                raise ValueError("Claude returned no text response.")
+
+            answer = "\n".join(text_blocks)
+
             answer = re.sub(
                 r"^```(?:json)?\s*|\s*```$",
                 "",
@@ -165,6 +175,7 @@ Segments:
             )
 
             translated = json.loads(answer)["translations"]
+
             translation_map = {
                 item["id"]: item for item in translated
             }
@@ -186,7 +197,7 @@ Segments:
                     )
                 })
 
-        # STEP 3: Check subtitle reading speed
+        # STEP 3: Reading speed validation
         with st.spinner("Step 3/3: Checking reading speed..."):
 
             for row in results:
@@ -200,6 +211,7 @@ Segments:
                     row[f"{lang}_speed_warning"] = cps > 17
                     row[f"{lang}_length_warning"] = len(text) > 42
 
+        # DISPLAY RESULTS
         st.success("Subtitles generated successfully!")
 
         st.subheader("Original transcript")
@@ -231,6 +243,7 @@ Segments:
                         "Subtitle line exceeds 42 characters."
                     )
 
+        # DOWNLOAD FILES
         st.subheader("Download subtitle files")
 
         st.download_button(
