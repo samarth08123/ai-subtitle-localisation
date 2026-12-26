@@ -11,7 +11,10 @@ st.set_page_config(
     layout="wide"
 )
 
-# CHRISTMAS NIGHT DESIGN + SANTA ANIMATION
+# ==========================================
+# CHRISTMAS NIGHT DESIGN
+# ==========================================
+
 st.markdown("""
 <style>
 .stApp {
@@ -27,13 +30,11 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* RED HEADINGS */
 h1, h2, h3 {
     color: #E63946 !important;
     font-weight: 750 !important;
 }
 
-/* GENERAL TEXT */
 .stApp p,
 .stApp label,
 .stApp [data-testid="stWidgetLabel"],
@@ -41,13 +42,11 @@ h1, h2, h3 {
     color: #e5f1fc;
 }
 
-/* ALERT BOXES */
 [data-testid="stAlert"] {
     background: #1b3853;
     border-radius: 12px;
 }
 
-/* VIDEO UPLOAD */
 [data-testid="stFileUploader"] {
     background: #1b3853;
     border: 1px dashed #83bce2;
@@ -55,7 +54,6 @@ h1, h2, h3 {
     padding: 14px;
 }
 
-/* BUTTONS */
 .stButton > button,
 .stDownloadButton > button {
     background: linear-gradient(90deg, #3284b7, #72bde9);
@@ -73,20 +71,18 @@ h1, h2, h3 {
     border: none;
 }
 
-/* RESULT BOXES */
 [data-testid="stExpander"] {
     background: #1b3853;
     border: 1px solid #456985;
     border-radius: 12px;
 }
 
-/* DROPDOWN */
 [data-baseweb="select"] > div {
     background: #1b3853;
     border-color: #547a98;
 }
 
-/* FALLING SNOW */
+/* SNOW */
 .snowfall {
     position: fixed;
     top: 0;
@@ -107,7 +103,7 @@ h1, h2, h3 {
     to { transform: translateY(100vh); }
 }
 
-/* SANTA ENTRANCE STAGE */
+/* SANTA ANIMATION */
 .santa-stage {
     position: relative;
     width: 100%;
@@ -118,7 +114,6 @@ h1, h2, h3 {
     pointer-events: none;
 }
 
-/* SANTA AND REINDEER */
 .santa-flight {
     position: absolute;
     left: 50%;
@@ -127,7 +122,6 @@ h1, h2, h3 {
     font-size: 35px;
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.08);
-    transform-origin: center;
     animation: santaApproach 6s ease-in-out forwards;
     filter: drop-shadow(0 0 12px rgba(160, 220, 255, 0.5));
 }
@@ -159,7 +153,7 @@ h1, h2, h3 {
     }
 }
 
-/* GIFT BOXES */
+/* FLYING SUBTITLE GIFTS */
 .subtitle-gift {
     position: absolute;
     left: 50%;
@@ -235,25 +229,21 @@ h1, h2, h3 {
     }
     75% {
         opacity: 1;
-        transform:
-            translate(
-                calc(-50% + var(--gift-x)),
-                calc(-50% + var(--gift-y))
-            )
-            scale(1);
+        transform: translate(
+            calc(-50% + var(--gift-x)),
+            calc(-50% + var(--gift-y))
+        ) scale(1);
     }
     100% {
         opacity: 0;
-        transform:
-            translate(
-                calc(-50% + var(--gift-x)),
-                calc(-50% + var(--gift-y))
-            )
-            scale(1.05);
+        transform: translate(
+            calc(-50% + var(--gift-x)),
+            calc(-50% + var(--gift-y))
+        ) scale(1.05);
     }
 }
 
-/* MOBILE LAYOUT */
+/* MOBILE */
 @media (max-width: 600px) {
     .santa-stage {
         height: 190px;
@@ -277,7 +267,7 @@ h1, h2, h3 {
     .gift-six { --gift-y: 75px; }
 }
 
-/* ACCESSIBILITY */
+/* REDUCE MOTION ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     .santa-flight,
     .subtitle-gift,
@@ -287,12 +277,18 @@ h1, h2, h3 {
     }
 }
 </style>
+""", unsafe_allow_html=True)
 
-<div class="snowfall">
-❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄
-</div>
+
+# ==========================================
+# SANTA ANIMATION - SEPARATE HTML BLOCK
+# ==========================================
+
+st.markdown("""
+<div class="snowfall">❄　 ❄　 ❄　 ❄　 ❄　 ❄</div>
 
 <div class="santa-stage">
+
     <div class="santa-flight">
         🦌 🦌 🛷🎅
     </div>
@@ -320,11 +316,15 @@ h1, h2, h3 {
     <div class="subtitle-gift gift-six">
         SRT Export
     </div>
+
 </div>
 """, unsafe_allow_html=True)
 
 
+# ==========================================
 # WEBSITE HEADER
+# ==========================================
+
 st.title("🎬 AI Subtitle & Localisation Studio")
 
 st.markdown(
@@ -338,7 +338,10 @@ st.info(
 )
 
 
-# SECURE API KEYS
+# ==========================================
+# API KEYS
+# ==========================================
+
 try:
     groq_key = st.secrets["GROQ_API_KEY"]
     claude_key = st.secrets["ANTHROPIC_API_KEY"]
@@ -347,7 +350,10 @@ except Exception:
     st.stop()
 
 
+# ==========================================
 # VIDEO INPUT
+# ==========================================
+
 st.subheader("🎥 Upload your video")
 
 video = st.file_uploader(
@@ -361,7 +367,10 @@ source_language = st.selectbox(
 )
 
 
+# ==========================================
 # SRT GENERATOR
+# ==========================================
+
 def make_srt(rows, language):
     output = []
 
@@ -388,7 +397,10 @@ def make_srt(rows, language):
     return "\n".join(output)
 
 
+# ==========================================
 # GENERATE SUBTITLES
+# ==========================================
+
 if st.button("❄️ Generate subtitles", type="primary"):
 
     if not video:
@@ -397,7 +409,7 @@ if st.button("❄️ Generate subtitles", type="primary"):
 
     try:
 
-        # STEP 1: AUDIO TRANSCRIPTION
+        # STEP 1: TRANSCRIPTION
         with st.spinner("Step 1/3: Listening to your video..."):
 
             groq = Groq(api_key=groq_key)
@@ -445,7 +457,7 @@ if st.button("❄️ Generate subtitles", type="primary"):
                 st.stop()
 
 
-        # STEP 2: HINDI AND MARATHI TRANSLATION
+        # STEP 2: TRANSLATION
         with st.spinner("Step 2/3: Translating into Hindi and Marathi..."):
 
             claude = Anthropic(
@@ -541,15 +553,18 @@ Segments:
                 )
 
                 for lang in ["hi", "mr"]:
-                    text = row[lang]
-                    cps = len(text) / duration
+                    subtitle_text = row[lang]
+                    cps = len(subtitle_text) / duration
 
                     row[f"{lang}_cps"] = round(cps, 1)
                     row[f"{lang}_speed_warning"] = cps > 17
-                    row[f"{lang}_length_warning"] = len(text) > 42
+                    row[f"{lang}_length_warning"] = len(subtitle_text) > 42
 
 
+        # ==========================================
         # DISPLAY RESULTS
+        # ==========================================
+
         st.success("🎉 Subtitles generated successfully!")
 
         st.subheader("📝 Original transcript")
@@ -558,6 +573,7 @@ Segments:
         st.subheader("🌍 Hindi and Marathi translations")
 
         for row in results:
+
             with st.expander(
                 f"Subtitle {row['id']} — {row['start']:.1f}s"
             ):
@@ -583,7 +599,10 @@ Segments:
                     )
 
 
+        # ==========================================
         # DOWNLOAD SUBTITLE FILES
+        # ==========================================
+
         st.subheader("⬇️ Download subtitle files")
 
         st.download_button(
@@ -609,4 +628,3 @@ Segments:
         st.info(
             "Check the API connection, video and available credits."
         )
-
