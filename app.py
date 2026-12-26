@@ -6,102 +6,96 @@ from groq import Groq
 from anthropic import Anthropic
 
 st.set_page_config(
-    page_title="AI Subtitle Studio",
+    page_title="AI Subtitle & Localisation Studio",
     page_icon="🎬",
     layout="wide"
 )
 
-st.title("🎬 AI Subtitle & Localisation Studio")
-st.write("Generate timed subtitles and translate them into Hindi and Marathi.")
-st.info("Upload a short video. Please review the transcript and translations.")
-
-# CHRISTMAS WINTER DESIGN
+# CHRISTMAS NIGHT DESIGN
 st.markdown("""
 <style>
-/* Main winter background */
 .stApp {
     background: linear-gradient(
-        135deg,
-        #f4f8fc 0%,
-        #e8f1fa 50%,
-        #f8fbff 100%
+        135deg, #091827 0%, #102b45 55%, #163b58 100%
     );
+    color: #f2f7fc;
 }
 
-/* Main content */
 .block-container {
+    max-width: 1100px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-    max-width: 1100px;
 }
 
-/* Main heading */
-h1 {
-    color: #173653 !important;
-    font-weight: 750 !important;
+h1, h2, h3 {
+    color: #ffffff !important;
 }
 
-/* Section headings */
-h2, h3 {
-    color: #244e70 !important;
+.stApp p,
+.stApp label,
+.stApp [data-testid="stWidgetLabel"],
+.stApp .stMarkdown {
+    color: #e5f1fc;
 }
 
-/* Buttons */
+[data-testid="stAlert"] {
+    background: #1b3853;
+    border-radius: 12px;
+}
+
+[data-testid="stFileUploader"] {
+    background: #1b3853;
+    border: 1px dashed #83bce2;
+    border-radius: 14px;
+    padding: 14px;
+}
+
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(90deg, #173f63, #2877a5);
-    color: white;
+    background: linear-gradient(90deg, #3284b7, #72bde9);
+    color: #071d30 !important;
     border: none;
     border-radius: 10px;
-    padding: 0.55rem 1rem;
-    font-weight: 600;
-    transition: 0.2s ease;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background: #102d49;
-    color: white;
+    background: #a4d9f7;
+    color: #071d30 !important;
     border: none;
-    transform: translateY(-2px);
 }
 
-/* Upload box */
-[data-testid="stFileUploader"] {
-    background: rgba(255,255,255,0.75);
-    border: 1px dashed #8baec9;
-    border-radius: 14px;
-    padding: 12px;
-}
-
-/* Information and result boxes */
-[data-testid="stAlert"] {
+[data-testid="stExpander"] {
+    background: #1b3853;
+    border: 1px solid #456985;
     border-radius: 12px;
 }
 
-/* Subtle falling snow */
+[data-baseweb="select"] > div {
+    background: #1b3853;
+    border-color: #547a98;
+}
+
 .snowfall {
     position: fixed;
-    top: -50px;
+    top: 0;
     left: 0;
     width: 100%;
     pointer-events: none;
     z-index: 999999;
-    color: #8eb8d5;
-    opacity: 0.55;
-    font-size: 20px;
-    letter-spacing: 45px;
+    color: #c8eaff;
+    opacity: 0.4;
+    font-size: 18px;
+    letter-spacing: 55px;
     white-space: nowrap;
-    animation: snowfall 18s linear infinite;
+    animation: snowfall 16s linear infinite;
 }
 
 @keyframes snowfall {
-    0% {
-        transform: translateY(-50px);
-    }
-    100% {
-        transform: translateY(110vh);
-    }
+    from { transform: translateY(-40px); }
+    to { transform: translateY(100vh); }
 }
 </style>
 
@@ -110,7 +104,22 @@ h2, h3 {
 </div>
 """, unsafe_allow_html=True)
 
-# Secure API keys
+
+# WEBSITE HEADER
+st.title("🎬 AI Subtitle & Localisation Studio")
+
+st.markdown(
+    "❄️ **Every story deserves to be understood.** "
+    "Create timed subtitles and localise your videos."
+)
+
+st.info(
+    "🎄 Upload a video, generate subtitles and review "
+    "the translations before downloading."
+)
+
+
+# SECURE API KEYS
 try:
     groq_key = st.secrets["GROQ_API_KEY"]
     claude_key = st.secrets["ANTHROPIC_API_KEY"]
@@ -118,17 +127,22 @@ except Exception:
     st.error("API keys are missing. Check Streamlit Secrets.")
     st.stop()
 
+
+# VIDEO INPUT
+st.subheader("🎥 Upload your video")
+
 video = st.file_uploader(
-    "Upload your video",
+    "Choose your video",
     type=["mp4", "mpeg", "mpga", "webm"]
 )
 
 source_language = st.selectbox(
-    "Spoken language",
+    "🗣️ Spoken language",
     ["Auto detect", "English", "Hindi", "Marathi"]
 )
 
 
+# SRT GENERATOR
 def make_srt(rows, language):
     output = []
 
@@ -141,24 +155,31 @@ def make_srt(rows, language):
             minutes = int((seconds % 3600) // 60)
             secs = int(seconds % 60)
             millis = int((seconds - int(seconds)) * 1000)
-            return f"{hours:02}:{minutes:02}:{secs:02},{millis:03}"
+
+            return (
+                f"{hours:02}:{minutes:02}:"
+                f"{secs:02},{millis:03}"
+            )
 
         output.append(
-            f"{i}\n{stamp(start)} --> {stamp(end)}\n{row[language]}\n"
+            f"{i}\n{stamp(start)} --> {stamp(end)}\n"
+            f"{row[language]}\n"
         )
 
     return "\n".join(output)
 
 
-if st.button("Generate subtitles", type="primary"):
+# GENERATE SUBTITLES
+if st.button("❄️ Generate subtitles", type="primary"):
 
     if not video:
-        st.error("Please upload a video.")
+        st.error("Please upload a video first.")
         st.stop()
 
     try:
-        # STEP 1: Audio transcription
-        with st.spinner("Step 1/3: Listening to the video..."):
+
+        # STEP 1: AUDIO TRANSCRIPTION
+        with st.spinner("Step 1/3: Listening to your video..."):
 
             groq = Groq(api_key=groq_key)
 
@@ -204,7 +225,8 @@ if st.button("Generate subtitles", type="primary"):
                 st.error("No speech segments were detected.")
                 st.stop()
 
-        # STEP 2: Hindi and Marathi translation
+
+        # STEP 2: HINDI AND MARATHI TRANSLATION
         with st.spinner("Step 2/3: Translating into Hindi and Marathi..."):
 
             claude = Anthropic(
@@ -292,11 +314,14 @@ Segments:
                     )
                 })
 
-        # STEP 3: Reading speed validation
-        with st.spinner("Step 3/3: Checking reading speed..."):
+
+        # STEP 3: READING SPEED VALIDATION
+        with st.spinner("Step 3/3: Checking subtitle reading speed..."):
 
             for row in results:
-                duration = max(row["end"] - row["start"], 0.1)
+                duration = max(
+                    row["end"] - row["start"], 0.1
+                )
 
                 for lang in ["hi", "mr"]:
                     text = row[lang]
@@ -306,55 +331,66 @@ Segments:
                     row[f"{lang}_speed_warning"] = cps > 17
                     row[f"{lang}_length_warning"] = len(text) > 42
 
-        # DISPLAY RESULTS
-        st.success("Subtitles generated successfully!")
 
-        st.subheader("Original transcript")
+        # DISPLAY RESULTS
+        st.success("🎉 Subtitles generated successfully!")
+
+        st.subheader("📝 Original transcript")
         st.write(transcript.text)
 
-        st.subheader("Hindi and Marathi subtitles")
+        st.subheader("🌍 Hindi and Marathi translations")
 
         for row in results:
 
             with st.expander(
                 f"Subtitle {row['id']} — {row['start']:.1f}s"
             ):
+
                 st.write("**Original:**", row["text"])
                 st.write("**Hindi:**", row["hi"])
                 st.write("**Marathi:**", row["mr"])
 
                 if row["uncertain_hi"] or row["uncertain_mr"]:
                     st.warning(
-                        "Translation needs review: " + row["reason"]
+                        "⚠️ Translation needs review: "
+                        + row["reason"]
                     )
 
                 if row["hi_speed_warning"] or row["mr_speed_warning"]:
                     st.warning(
-                        "Reading speed exceeds 17 characters per second."
+                        "⚠️ Reading speed exceeds 17 characters per second."
                     )
 
                 if row["hi_length_warning"] or row["mr_length_warning"]:
                     st.warning(
-                        "Subtitle line exceeds 42 characters."
+                        "⚠️ Subtitle line exceeds 42 characters."
                     )
 
-        # DOWNLOAD FILES
-        st.subheader("Download subtitle files")
+
+        # DOWNLOAD SUBTITLE FILES
+        st.subheader("⬇️ Download subtitle files")
 
         st.download_button(
-            "⬇️ Download Hindi SRT",
+            "🇮🇳 Download Hindi SRT",
             make_srt(results, "hi"),
             file_name="hindi_subtitles.srt",
             mime="text/plain"
         )
 
         st.download_button(
-            "⬇️ Download Marathi SRT",
+            "🇮🇳 Download Marathi SRT",
             make_srt(results, "mr"),
             file_name="marathi_subtitles.srt",
             mime="text/plain"
         )
 
+        st.caption(
+            "❄️ Made with AI Subtitle & Localisation Studio"
+        )
+
     except Exception as e:
         st.error(f"Something went wrong: {e}")
-        st.info("Check the API connection, video and available credits.")
+        st.info(
+            "Check the API connection, video and available credits."
+        )
+
