@@ -11,7 +11,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# CHRISTMAS NIGHT DESIGN + ANIMATIONS
+# CHRISTMAS NIGHT DESIGN — CSS ONLY
 st.markdown("""
 <style>
 .stApp {
@@ -86,7 +86,7 @@ h1, h2, h3 {
     border-color: #547a98;
 }
 
-/* SNOWFALL */
+/* FALLING SNOW */
 .snowfall {
     position: fixed;
     top: -30px;
@@ -95,171 +95,159 @@ h1, h2, h3 {
     pointer-events: none;
     z-index: 999999;
     color: #c8eaff;
-    opacity: 0.55;
-    font-size: 25px;
+    opacity: 0.4;
+    font-size: 18px;
     letter-spacing: 55px;
     white-space: nowrap;
-    animation: snowfall 12s linear infinite;
+    animation: snowfall 16s linear infinite;
 }
 
 @keyframes snowfall {
-    from {
-        transform: translateY(-40px);
-    }
-    to {
-        transform: translateY(110vh);
-    }
+    from { transform: translateY(-40px); }
+    to { transform: translateY(110vh); }
 }
 
 /* SANTA ANIMATION STAGE */
 .santa-stage {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 260px;
     overflow: hidden;
-    margin: 5px 0 18px 0;
-    border-radius: 18px;
-    background: linear-gradient(
-        180deg,
-        rgba(8, 23, 40, 0.15),
-        rgba(35, 75, 105, 0.18)
-    );
+    margin: 8px 0 20px 0;
+    pointer-events: none;
 }
 
 /* SANTA AND REINDEER */
 .santa-flight {
     position: absolute;
-    top: 45px;
-    left: 0;
-    z-index: 5;
+    top: 18px;
+    left: -35%;
     white-space: nowrap;
-    font-size: clamp(65px, 10vw, 125px);
-    line-height: 1.2;
-    transform-origin: center;
-    animation: santaJourney 14s linear infinite;
-    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.45));
-    will-change: transform, opacity;
+    font-size: clamp(45px, 7vw, 82px);
+    z-index: 5;
+    animation: santaRide 14s linear infinite;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.35));
 }
 
-@keyframes santaJourney {
+@keyframes santaRide {
     0% {
-        transform: translateX(-55vw) scale(0.28);
+        transform: translateX(0) scale(0.35);
         opacity: 0;
     }
-
-    10% {
+    8% {
         opacity: 1;
     }
-
     45% {
-        transform: translateX(25vw) scale(1.05);
+        transform: translateX(55vw) scale(1.05);
         opacity: 1;
     }
-
-    58% {
-        transform: translateX(42vw) scale(1.5);
+    75% {
+        transform: translateX(105vw) scale(1.35);
         opacity: 1;
     }
-
-    78% {
-        transform: translateX(85vw) scale(1.1);
-        opacity: 1;
+    90% {
+        opacity: 0.5;
     }
-
     100% {
-        transform: translateX(125vw) scale(0.45);
+        transform: translateX(155vw) scale(1.55);
         opacity: 0;
     }
 }
 
-/* GIFT LABELS */
+/* SUBTITLE GIFT LABELS */
 .subtitle-gift {
     position: absolute;
-    z-index: 4;
-    padding: 13px 20px;
-    border-radius: 13px;
+    left: -30%;
+    padding: 9px 16px;
+    border-radius: 10px;
     background: linear-gradient(135deg, #b51f35, #e63946);
-    border: 2px solid #ffd98a;
-    color: #ffffff !important;
-    font-size: clamp(14px, 2vw, 23px);
-    font-weight: 800;
-    text-align: center;
+    color: white !important;
+    font-size: clamp(12px, 1.5vw, 16px);
+    font-weight: 750;
     white-space: nowrap;
-    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    transform: scale(0.3);
-    animation: giftJourney 14s ease-in-out infinite;
-    will-change: transform, opacity;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border: 1px solid #ffb7bd;
+    z-index: 4;
+    animation: giftJourney 14s linear infinite;
 }
 
-/* DIFFERENT GIFT POSITIONS AND TIMINGS */
 .gift-one {
-    top: 15px;
-    left: 12%;
-    animation-delay: 1.5s;
+    top: 115px;
+    animation-delay: 0s;
 }
 
 .gift-two {
-    top: 15px;
-    left: 43%;
-    animation-delay: 3s;
+    top: 160px;
+    animation-delay: 1.2s;
 }
 
 .gift-three {
-    top: 15px;
-    right: 8%;
-    animation-delay: 4.5s;
+    top: 205px;
+    animation-delay: 2.4s;
 }
 
 .gift-four {
-    bottom: 18px;
-    left: 8%;
-    animation-delay: 6s;
+    top: 115px;
+    animation-delay: 3.6s;
 }
 
 .gift-five {
-    bottom: 18px;
-    left: 39%;
-    animation-delay: 7.5s;
+    top: 160px;
+    animation-delay: 4.8s;
 }
 
 .gift-six {
-    bottom: 18px;
-    right: 8%;
-    animation-delay: 9s;
+    top: 205px;
+    animation-delay: 6s;
 }
 
 @keyframes giftJourney {
-    0%, 8% {
+    0% {
+        transform: translateX(0) scale(0.45);
         opacity: 0;
-        transform: scale(0.3) translateY(20px);
     }
-
-    18%, 65% {
+    12% {
         opacity: 1;
-        transform: scale(1.15) translateY(0);
     }
-
-    78%, 100% {
+    55% {
+        transform: translateX(65vw) scale(1.05);
+        opacity: 1;
+    }
+    85% {
+        transform: translateX(125vw) scale(1.15);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(155vw) scale(1.2);
         opacity: 0;
-        transform: scale(0.35) translateY(-15px);
     }
 }
 
-/* MOBILE FRIENDLY */
+/* MOBILE DISPLAY */
 @media (max-width: 600px) {
     .santa-stage {
-        height: 220px;
+        height: 210px;
     }
 
     .santa-flight {
-        top: 65px;
-        font-size: 65px;
+        font-size: 48px;
     }
 
     .subtitle-gift {
+        padding: 6px 10px;
         font-size: 11px;
-        padding: 8px 10px;
+    }
+
+    .gift-one, .gift-four {
+        top: 95px;
+    }
+
+    .gift-two, .gift-five {
+        top: 135px;
+    }
+
+    .gift-three, .gift-six {
+        top: 175px;
     }
 }
 
@@ -267,7 +255,7 @@ h1, h2, h3 {
 """, unsafe_allow_html=True)
 
 
-# ANIMATION HTML — KEPT SEPARATE FROM CSS
+# CHRISTMAS ANIMATION — HTML ONLY
 st.markdown("""
 <div class="snowfall">
 ❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄
@@ -280,27 +268,27 @@ st.markdown("""
     </div>
 
     <div class="subtitle-gift gift-one">
-        Timed Subtitles
+        🎁 Timed Subtitles
     </div>
 
     <div class="subtitle-gift gift-two">
-        Hindi Translation
+        🎁 Hindi Translation
     </div>
 
     <div class="subtitle-gift gift-three">
-        Marathi Translation
+        🎁 Marathi Translation
     </div>
 
     <div class="subtitle-gift gift-four">
-        Uncertainty Detection
+        🎁 Uncertainty Detection
     </div>
 
     <div class="subtitle-gift gift-five">
-        Reading-Speed Check
+        🎁 Reading-Speed Check
     </div>
 
     <div class="subtitle-gift gift-six">
-        SRT Export
+        🎁 SRT Export
     </div>
 
 </div>
@@ -357,7 +345,6 @@ def make_srt(rows, language):
             minutes = int((seconds % 3600) // 60)
             secs = int(seconds % 60)
             millis = int((seconds - int(seconds)) * 1000)
-
             return (
                 f"{hours:02}:{minutes:02}:"
                 f"{secs:02},{millis:03}"
