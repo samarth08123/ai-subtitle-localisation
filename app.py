@@ -15,6 +15,101 @@ st.title("🎬 AI Subtitle & Localisation Studio")
 st.write("Generate timed subtitles and translate them into Hindi and Marathi.")
 st.info("Upload a short video. Please review the transcript and translations.")
 
+# CHRISTMAS WINTER DESIGN
+st.markdown("""
+<style>
+/* Main winter background */
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #f4f8fc 0%,
+        #e8f1fa 50%,
+        #f8fbff 100%
+    );
+}
+
+/* Main content */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1100px;
+}
+
+/* Main heading */
+h1 {
+    color: #173653 !important;
+    font-weight: 750 !important;
+}
+
+/* Section headings */
+h2, h3 {
+    color: #244e70 !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(90deg, #173f63, #2877a5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #102d49;
+    color: white;
+    border: none;
+    transform: translateY(-2px);
+}
+
+/* Upload box */
+[data-testid="stFileUploader"] {
+    background: rgba(255,255,255,0.75);
+    border: 1px dashed #8baec9;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* Information and result boxes */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Subtle falling snow */
+.snowfall {
+    position: fixed;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 999999;
+    color: #8eb8d5;
+    opacity: 0.55;
+    font-size: 20px;
+    letter-spacing: 45px;
+    white-space: nowrap;
+    animation: snowfall 18s linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-50px);
+    }
+    100% {
+        transform: translateY(110vh);
+    }
+}
+</style>
+
+<div class="snowfall">
+❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄
+</div>
+""", unsafe_allow_html=True)
+
 # Secure API keys
 try:
     groq_key = st.secrets["GROQ_API_KEY"]
