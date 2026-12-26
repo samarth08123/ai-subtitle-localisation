@@ -11,10 +11,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# ==========================================
-# CHRISTMAS DESIGN - CSS ONLY
-# ==========================================
-
+# CHRISTMAS NIGHT DESIGN + ANIMATIONS
 st.markdown("""
 <style>
 .stApp {
@@ -30,11 +27,13 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
+/* RED HEADINGS */
 h1, h2, h3 {
     color: #E63946 !important;
     font-weight: 750 !important;
 }
 
+/* GENERAL TEXT */
 .stApp p,
 .stApp label,
 .stApp [data-testid="stWidgetLabel"],
@@ -42,11 +41,13 @@ h1, h2, h3 {
     color: #e5f1fc;
 }
 
+/* ALERT BOXES */
 [data-testid="stAlert"] {
     background: #1b3853;
     border-radius: 12px;
 }
 
+/* VIDEO UPLOAD */
 [data-testid="stFileUploader"] {
     background: #1b3853;
     border: 1px dashed #83bce2;
@@ -54,6 +55,7 @@ h1, h2, h3 {
     padding: 14px;
 }
 
+/* BUTTONS */
 .stButton > button,
 .stDownloadButton > button {
     background: linear-gradient(90deg, #3284b7, #72bde9);
@@ -71,237 +73,241 @@ h1, h2, h3 {
     border: none;
 }
 
+/* RESULT BOXES */
 [data-testid="stExpander"] {
     background: #1b3853;
     border: 1px solid #456985;
     border-radius: 12px;
 }
 
+/* DROPDOWN */
 [data-baseweb="select"] > div {
     background: #1b3853;
     border-color: #547a98;
 }
 
-/* SNOW */
+/* SNOWFALL */
 .snowfall {
     position: fixed;
-    top: 0;
+    top: -30px;
     left: 0;
     width: 100%;
     pointer-events: none;
     z-index: 999999;
     color: #c8eaff;
-    opacity: 0.4;
-    font-size: 18px;
+    opacity: 0.55;
+    font-size: 25px;
     letter-spacing: 55px;
     white-space: nowrap;
-    animation: snowfall 16s linear infinite;
+    animation: snowfall 12s linear infinite;
 }
 
 @keyframes snowfall {
-    from { transform: translateY(-40px); }
-    to { transform: translateY(100vh); }
+    from {
+        transform: translateY(-40px);
+    }
+    to {
+        transform: translateY(110vh);
+    }
 }
 
-/* SANTA ENTRANCE */
+/* SANTA ANIMATION STAGE */
 .santa-stage {
     position: relative;
     width: 100%;
-    height: 220px;
+    height: 250px;
     overflow: hidden;
-    perspective: 900px;
-    margin: 5px auto 12px;
-    pointer-events: none;
+    margin: 5px 0 18px 0;
+    border-radius: 18px;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 23, 40, 0.15),
+        rgba(35, 75, 105, 0.18)
+    );
 }
 
+/* SANTA AND REINDEER */
 .santa-flight {
     position: absolute;
-    left: 50%;
-    top: 48%;
+    top: 45px;
+    left: 0;
+    z-index: 5;
     white-space: nowrap;
-    font-size: 35px;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.08);
-    animation: santaApproach 6s ease-in-out forwards;
-    filter: drop-shadow(0 0 12px rgba(160,220,255,0.5));
+    font-size: clamp(65px, 10vw, 125px);
+    line-height: 1.2;
+    transform-origin: center;
+    animation: santaJourney 14s linear infinite;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.45));
+    will-change: transform, opacity;
 }
 
-@keyframes santaApproach {
+@keyframes santaJourney {
     0% {
+        transform: translateX(-55vw) scale(0.28);
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.08);
     }
-    12% {
+
+    10% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(0.16);
     }
-    48% {
+
+    45% {
+        transform: translateX(25vw) scale(1.05);
         opacity: 1;
-        transform: translate(-50%, -50%) scale(0.65);
     }
-    72% {
+
+    58% {
+        transform: translateX(42vw) scale(1.5);
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.15);
     }
-    88% {
+
+    78% {
+        transform: translateX(85vw) scale(1.1);
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.5);
     }
+
     100% {
+        transform: translateX(125vw) scale(0.45);
         opacity: 0;
-        transform: translate(-50%, -50%) scale(1.9);
     }
 }
 
-/* GIFT BOXES */
+/* GIFT LABELS */
 .subtitle-gift {
     position: absolute;
-    left: 50%;
-    top: 48%;
-    z-index: 2;
-    padding: 7px 10px;
-    min-width: 105px;
-    text-align: center;
-    border: 1px solid #f6d889;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #b52336, #761629);
-    color: #fff !important;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
-    font-size: 10px;
+    z-index: 4;
+    padding: 13px 20px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #b51f35, #e63946);
+    border: 2px solid #ffd98a;
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 23px);
     font-weight: 800;
-    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.4);
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.1);
-    animation: giftFly 3.4s ease-out forwards;
-    animation-delay: 2.7s;
+    transform: scale(0.3);
+    animation: giftJourney 14s ease-in-out infinite;
+    will-change: transform, opacity;
 }
 
-.subtitle-gift::before {
-    content: "🎁";
-    display: block;
-    font-size: 24px;
-    margin-bottom: 3px;
-}
-
+/* DIFFERENT GIFT POSITIONS AND TIMINGS */
 .gift-one {
-    --gift-x: -260px;
-    --gift-y: -55px;
+    top: 15px;
+    left: 12%;
+    animation-delay: 1.5s;
 }
 
 .gift-two {
-    --gift-x: -155px;
-    --gift-y: 65px;
+    top: 15px;
+    left: 43%;
     animation-delay: 3s;
 }
 
 .gift-three {
-    --gift-x: 0px;
-    --gift-y: -80px;
-    animation-delay: 3.2s;
+    top: 15px;
+    right: 8%;
+    animation-delay: 4.5s;
 }
 
 .gift-four {
-    --gift-x: 155px;
-    --gift-y: 65px;
-    animation-delay: 3.4s;
+    bottom: 18px;
+    left: 8%;
+    animation-delay: 6s;
 }
 
 .gift-five {
-    --gift-x: 260px;
-    --gift-y: -55px;
-    animation-delay: 3.6s;
+    bottom: 18px;
+    left: 39%;
+    animation-delay: 7.5s;
 }
 
 .gift-six {
-    --gift-x: 0px;
-    --gift-y: 95px;
-    animation-delay: 3.8s;
+    bottom: 18px;
+    right: 8%;
+    animation-delay: 9s;
 }
 
-@keyframes giftFly {
-    0% {
+@keyframes giftJourney {
+    0%, 8% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.1);
+        transform: scale(0.3) translateY(20px);
     }
-    20% {
+
+    18%, 65% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(0.65);
+        transform: scale(1.15) translateY(0);
     }
-    75% {
-        opacity: 1;
-        transform: translate(
-            calc(-50% + var(--gift-x)),
-            calc(-50% + var(--gift-y))
-        ) scale(1);
-    }
-    100% {
+
+    78%, 100% {
         opacity: 0;
-        transform: translate(
-            calc(-50% + var(--gift-x)),
-            calc(-50% + var(--gift-y))
-        ) scale(1.05);
+        transform: scale(0.35) translateY(-15px);
     }
 }
 
-/* MOBILE */
+/* MOBILE FRIENDLY */
 @media (max-width: 600px) {
     .santa-stage {
-        height: 190px;
+        height: 220px;
     }
 
     .santa-flight {
-        font-size: 25px;
+        top: 65px;
+        font-size: 65px;
     }
 
     .subtitle-gift {
-        min-width: 78px;
-        font-size: 8px;
-        padding: 5px;
-    }
-
-    .gift-one { --gift-x: -115px; }
-    .gift-two { --gift-x: -75px; }
-    .gift-three { --gift-y: -65px; }
-    .gift-four { --gift-x: 75px; }
-    .gift-five { --gift-x: 115px; }
-    .gift-six { --gift-y: 75px; }
-}
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-    .santa-flight,
-    .subtitle-gift,
-    .snowfall {
-        animation: none !important;
-        opacity: 0 !important;
+        font-size: 11px;
+        padding: 8px 10px;
     }
 }
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# ==========================================
-# SANTA ANIMATION - HTML ONLY
-# ==========================================
-
+# ANIMATION HTML — KEPT SEPARATE FROM CSS
 st.markdown("""
-<div class="snowfall">❄　 ❄　 ❄　 ❄　 ❄　 ❄</div>
+<div class="snowfall">
+❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄
+</div>
+
 <div class="santa-stage">
-<div class="santa-flight">🦌 🦌 🛷🎅</div>
-<div class="subtitle-gift gift-one">Timed Subtitles</div>
-<div class="subtitle-gift gift-two">Hindi Translation</div>
-<div class="subtitle-gift gift-three">Marathi Translation</div>
-<div class="subtitle-gift gift-four">Uncertainty Detection</div>
-<div class="subtitle-gift gift-five">Reading-Speed Check</div>
-<div class="subtitle-gift gift-six">SRT Export</div>
+
+    <div class="santa-flight">
+        🦌 🦌 🛷🎅
+    </div>
+
+    <div class="subtitle-gift gift-one">
+        Timed Subtitles
+    </div>
+
+    <div class="subtitle-gift gift-two">
+        Hindi Translation
+    </div>
+
+    <div class="subtitle-gift gift-three">
+        Marathi Translation
+    </div>
+
+    <div class="subtitle-gift gift-four">
+        Uncertainty Detection
+    </div>
+
+    <div class="subtitle-gift gift-five">
+        Reading-Speed Check
+    </div>
+
+    <div class="subtitle-gift gift-six">
+        SRT Export
+    </div>
+
 </div>
 """, unsafe_allow_html=True)
 
 
-# ==========================================
 # WEBSITE HEADER
-# ==========================================
-
 st.title("🎬 AI Subtitle & Localisation Studio")
 
 st.markdown(
@@ -315,10 +321,7 @@ st.info(
 )
 
 
-# ==========================================
-# API KEYS
-# ==========================================
-
+# SECURE API KEYS
 try:
     groq_key = st.secrets["GROQ_API_KEY"]
     claude_key = st.secrets["ANTHROPIC_API_KEY"]
@@ -327,10 +330,7 @@ except Exception:
     st.stop()
 
 
-# ==========================================
 # VIDEO INPUT
-# ==========================================
-
 st.subheader("🎥 Upload your video")
 
 video = st.file_uploader(
@@ -344,10 +344,7 @@ source_language = st.selectbox(
 )
 
 
-# ==========================================
 # SRT GENERATOR
-# ==========================================
-
 def make_srt(rows, language):
     output = []
 
@@ -374,10 +371,7 @@ def make_srt(rows, language):
     return "\n".join(output)
 
 
-# ==========================================
 # GENERATE SUBTITLES
-# ==========================================
-
 if st.button("❄️ Generate subtitles", type="primary"):
 
     if not video:
@@ -530,12 +524,12 @@ Segments:
                 )
 
                 for lang in ["hi", "mr"]:
-                    subtitle_text = row[lang]
-                    cps = len(subtitle_text) / duration
+                    text = row[lang]
+                    cps = len(text) / duration
 
                     row[f"{lang}_cps"] = round(cps, 1)
                     row[f"{lang}_speed_warning"] = cps > 17
-                    row[f"{lang}_length_warning"] = len(subtitle_text) > 42
+                    row[f"{lang}_length_warning"] = len(text) > 42
 
 
         # DISPLAY RESULTS
