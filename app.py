@@ -11,7 +11,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# CHRISTMAS NIGHT DESIGN
+# CHRISTMAS NIGHT DESIGN + SANTA ANIMATION
 st.markdown("""
 <style>
 .stApp {
@@ -27,7 +27,7 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* CHRISTMAS RED HEADINGS */
+/* RED HEADINGS */
 h1, h2, h3 {
     color: #E63946 !important;
     font-weight: 750 !important;
@@ -106,10 +106,220 @@ h1, h2, h3 {
     from { transform: translateY(-40px); }
     to { transform: translateY(100vh); }
 }
+
+/* SANTA ENTRANCE STAGE */
+.santa-stage {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    perspective: 900px;
+    margin: 5px auto 12px auto;
+    pointer-events: none;
+}
+
+/* SANTA AND REINDEER */
+.santa-flight {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    white-space: nowrap;
+    font-size: 35px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.08);
+    transform-origin: center;
+    animation: santaApproach 6s ease-in-out forwards;
+    filter: drop-shadow(0 0 12px rgba(160, 220, 255, 0.5));
+}
+
+@keyframes santaApproach {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.08);
+    }
+    12% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.16);
+    }
+    48% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+    72% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+    88% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.9);
+    }
+}
+
+/* GIFT BOXES */
+.subtitle-gift {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    z-index: 2;
+    padding: 7px 10px;
+    min-width: 105px;
+    text-align: center;
+    border: 1px solid #f6d889;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #b52336, #761629);
+    color: #fff !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+    animation: giftFly 3.4s ease-out forwards;
+    animation-delay: 2.7s;
+}
+
+.subtitle-gift::before {
+    content: "🎁";
+    display: block;
+    font-size: 24px;
+    margin-bottom: 3px;
+}
+
+.gift-one {
+    --gift-x: -260px;
+    --gift-y: -55px;
+}
+
+.gift-two {
+    --gift-x: -155px;
+    --gift-y: 65px;
+    animation-delay: 3s;
+}
+
+.gift-three {
+    --gift-x: 0px;
+    --gift-y: -80px;
+    animation-delay: 3.2s;
+}
+
+.gift-four {
+    --gift-x: 155px;
+    --gift-y: 65px;
+    animation-delay: 3.4s;
+}
+
+.gift-five {
+    --gift-x: 260px;
+    --gift-y: -55px;
+    animation-delay: 3.6s;
+}
+
+.gift-six {
+    --gift-x: 0px;
+    --gift-y: 95px;
+    animation-delay: 3.8s;
+}
+
+@keyframes giftFly {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+    75% {
+        opacity: 1;
+        transform:
+            translate(
+                calc(-50% + var(--gift-x)),
+                calc(-50% + var(--gift-y))
+            )
+            scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--gift-x)),
+                calc(-50% + var(--gift-y))
+            )
+            scale(1.05);
+    }
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 600px) {
+    .santa-stage {
+        height: 190px;
+    }
+
+    .santa-flight {
+        font-size: 25px;
+    }
+
+    .subtitle-gift {
+        min-width: 78px;
+        font-size: 8px;
+        padding: 5px;
+    }
+
+    .gift-one { --gift-x: -115px; }
+    .gift-two { --gift-x: -75px; }
+    .gift-three { --gift-y: -65px; }
+    .gift-four { --gift-x: 75px; }
+    .gift-five { --gift-x: 115px; }
+    .gift-six { --gift-y: 75px; }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .santa-flight,
+    .subtitle-gift,
+    .snowfall {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+}
 </style>
 
 <div class="snowfall">
 ❄　　 ❄　　 ❄　　 ❄　　 ❄　　 ❄
+</div>
+
+<div class="santa-stage">
+    <div class="santa-flight">
+        🦌 🦌 🛷🎅
+    </div>
+
+    <div class="subtitle-gift gift-one">
+        Timed Subtitles
+    </div>
+
+    <div class="subtitle-gift gift-two">
+        Hindi Translation
+    </div>
+
+    <div class="subtitle-gift gift-three">
+        Marathi Translation
+    </div>
+
+    <div class="subtitle-gift gift-four">
+        Uncertainty Detection
+    </div>
+
+    <div class="subtitle-gift gift-five">
+        Reading-Speed Check
+    </div>
+
+    <div class="subtitle-gift gift-six">
+        SRT Export
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -262,7 +472,6 @@ Rules:
 - Keep translations concise.
 - Flag uncertain translations for human review.
 - Return ONLY valid JSON in this format:
-
 {{
   "translations": [
     {{
@@ -349,7 +558,6 @@ Segments:
         st.subheader("🌍 Hindi and Marathi translations")
 
         for row in results:
-
             with st.expander(
                 f"Subtitle {row['id']} — {row['start']:.1f}s"
             ):
@@ -401,3 +609,4 @@ Segments:
         st.info(
             "Check the API connection, video and available credits."
         )
+
