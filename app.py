@@ -12,7 +12,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# CHRISTMAS NIGHT DESIGN
+# CHRISTMAS DESIGN - CSS ONLY
 # ==========================================
 
 st.markdown("""
@@ -103,14 +103,14 @@ h1, h2, h3 {
     to { transform: translateY(100vh); }
 }
 
-/* SANTA ANIMATION */
+/* SANTA ENTRANCE */
 .santa-stage {
     position: relative;
     width: 100%;
     height: 220px;
     overflow: hidden;
     perspective: 900px;
-    margin: 5px auto 12px auto;
+    margin: 5px auto 12px;
     pointer-events: none;
 }
 
@@ -123,7 +123,7 @@ h1, h2, h3 {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.08);
     animation: santaApproach 6s ease-in-out forwards;
-    filter: drop-shadow(0 0 12px rgba(160, 220, 255, 0.5));
+    filter: drop-shadow(0 0 12px rgba(160,220,255,0.5));
 }
 
 @keyframes santaApproach {
@@ -153,7 +153,7 @@ h1, h2, h3 {
     }
 }
 
-/* FLYING SUBTITLE GIFTS */
+/* GIFT BOXES */
 .subtitle-gift {
     position: absolute;
     left: 50%;
@@ -267,7 +267,7 @@ h1, h2, h3 {
     .gift-six { --gift-y: 75px; }
 }
 
-/* REDUCE MOTION ACCESSIBILITY */
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
     .santa-flight,
     .subtitle-gift,
@@ -281,42 +281,19 @@ h1, h2, h3 {
 
 
 # ==========================================
-# SANTA ANIMATION - SEPARATE HTML BLOCK
+# SANTA ANIMATION - HTML ONLY
 # ==========================================
 
 st.markdown("""
 <div class="snowfall">❄　 ❄　 ❄　 ❄　 ❄　 ❄</div>
-
 <div class="santa-stage">
-
-    <div class="santa-flight">
-        🦌 🦌 🛷🎅
-    </div>
-
-    <div class="subtitle-gift gift-one">
-        Timed Subtitles
-    </div>
-
-    <div class="subtitle-gift gift-two">
-        Hindi Translation
-    </div>
-
-    <div class="subtitle-gift gift-three">
-        Marathi Translation
-    </div>
-
-    <div class="subtitle-gift gift-four">
-        Uncertainty Detection
-    </div>
-
-    <div class="subtitle-gift gift-five">
-        Reading-Speed Check
-    </div>
-
-    <div class="subtitle-gift gift-six">
-        SRT Export
-    </div>
-
+<div class="santa-flight">🦌 🦌 🛷🎅</div>
+<div class="subtitle-gift gift-one">Timed Subtitles</div>
+<div class="subtitle-gift gift-two">Hindi Translation</div>
+<div class="subtitle-gift gift-three">Marathi Translation</div>
+<div class="subtitle-gift gift-four">Uncertainty Detection</div>
+<div class="subtitle-gift gift-five">Reading-Speed Check</div>
+<div class="subtitle-gift gift-six">SRT Export</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -409,7 +386,7 @@ if st.button("❄️ Generate subtitles", type="primary"):
 
     try:
 
-        # STEP 1: TRANSCRIPTION
+        # STEP 1: AUDIO TRANSCRIPTION
         with st.spinner("Step 1/3: Listening to your video..."):
 
             groq = Groq(api_key=groq_key)
@@ -457,7 +434,7 @@ if st.button("❄️ Generate subtitles", type="primary"):
                 st.stop()
 
 
-        # STEP 2: TRANSLATION
+        # STEP 2: HINDI AND MARATHI TRANSLATION
         with st.spinner("Step 2/3: Translating into Hindi and Marathi..."):
 
             claude = Anthropic(
@@ -561,10 +538,7 @@ Segments:
                     row[f"{lang}_length_warning"] = len(subtitle_text) > 42
 
 
-        # ==========================================
         # DISPLAY RESULTS
-        # ==========================================
-
         st.success("🎉 Subtitles generated successfully!")
 
         st.subheader("📝 Original transcript")
@@ -573,7 +547,6 @@ Segments:
         st.subheader("🌍 Hindi and Marathi translations")
 
         for row in results:
-
             with st.expander(
                 f"Subtitle {row['id']} — {row['start']:.1f}s"
             ):
@@ -599,10 +572,7 @@ Segments:
                     )
 
 
-        # ==========================================
         # DOWNLOAD SUBTITLE FILES
-        # ==========================================
-
         st.subheader("⬇️ Download subtitle files")
 
         st.download_button(
